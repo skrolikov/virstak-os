@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- VIRSTAK OS — шаги радиусов и отступов: 5/10/15/20 dp. -->
+
+    <dimen name="virstak_radius_xs">5dp</dimen>
+    <dimen name="virstak_radius_s">10dp</dimen>
+    <dimen name="virstak_radius_m">15dp</dimen>
+    <dimen name="virstak_radius_l">20dp</dimen>
+
+    <dimen name="virstak_space_1">5dp</dimen>
+    <dimen name="virstak_space_2">10dp</dimen>
+    <dimen name="virstak_space_3">15dp</dimen>
+    <dimen name="virstak_space_4">20dp</dimen>
+
+</resources>

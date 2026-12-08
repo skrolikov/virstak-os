@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="virstak_os">VIRSTAK OS</string>
+    <string name="virstak_assistant">Viri</string>
+    <string name="virstak_assistant_role">Системная роль ассистента VIRSTAK OS</string>
+    <string name="virstak_sony_integration">Интеграция Sony</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Viri</string>
+    <string name="viri_assistant_description">Ассистент VIRSTAK OS</string>
+    <string name="viri_hello">Привет. Я Viri.</string>
+</resources>

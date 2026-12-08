@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- VIRSTAK OS — темы. Светлая и тёмная, компактность, без визуального шума. -->
+
+    <style name="VirstakTheme.Light" parent="Theme.LineageOS">
+        <item name="virstak_surface">@color/virstak_surface_light</item>
+        <item name="virstak_surface_elevated">@color/virstak_surface_elevated_light</item>
+        <item name="virstak_text_primary">@color/virstak_text_primary_light</item>
+        <item name="virstak_text_secondary">@color/virstak_text_secondary_light</item>
+        <item name="virstak_divider">@color/virstak_divider_light</item>
+        <item name="virstak_emerald">@color/virstak_emerald_light</item>
+        <item name="virstak_emerald_container">@color/virstak_emerald_container_light</item>
+        <item name="virstak_error">@color/virstak_error_light</item>
+    </style>
+
+    <style name="VirstakTheme.Dark" parent="Theme.LineageOS">
+        <item name="virstak_surface">@color/virstak_surface_dark</item>
+        <item name="virstak_surface_elevated">@color/virstak_surface_elevated_dark</item>
+        <item name="virstak_text_primary">@color/virstak_text_primary_dark</item>
+        <item name="virstak_text_secondary">@color/virstak_text_secondary_dark</item>
+        <item name="virstak_divider">@color/virstak_divider_dark</item>
+        <item name="virstak_emerald">@color/virstak_emerald_dark</item>
+        <item name="virstak_emerald_container">@color/virstak_emerald_container_dark</item>
+        <item name="virstak_error">@color/virstak_error_dark</item>
+    </style>
+
+</resources>

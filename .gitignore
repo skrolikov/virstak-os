@@ -1,0 +1,13 @@
+# Proprietary material and build outputs must stay local.
+analysis/stock-android13/apk/
+*.img
+*.zip
+out/
+.repo/
+ccache/
+
+# Build artifacts
+build/*.log
+*.class
+.vscode/
+.idea/

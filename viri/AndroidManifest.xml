@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest package="com.virstak.viri">
+
+    <application
+        android:label="@string/virstak_assistant"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.Virstak.Assistant">
+
+        <!-- Карточка ассистента. Фактическая системная роль и обработка кнопки
+             изучаются только после проверки реального keylayout и политики кнопки. -->
+        <service
+            android:name=".ViriService"
+            android:exported="false"
+            android:permission="android.permission.BIND_VOICE_INTERACTION">
+            <intent-filter>
+                <action android:name="android.service.voice.VoiceInteractionService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.voice_interaction"
+                android:resource="@xml/viri_assistant" />
+        </service>
+
+    </application>
+
+</manifest>
