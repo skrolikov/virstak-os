@@ -1,42 +1,53 @@
-# Подготовка среды сборки под Windows (предварительно)
+# Сборка LineageOS 24.0 для `pdx215` (Docker, Windows хост)
 
-Текущий компьютер: Windows, 32 ГБ ОЗУ, ~18 логических CPU, ~590 ГБ свободного места на D:. Официальное руководство LineageOS 21+ рекомендует ~400 ГБ диска и 64 ГБ ОЗУ. Сборка на 32 ГБ возможна, но потребует swap/ZRAM и меньшей параллельности (`-j8` или меньше).
+Docker Desktop запущен, Linux engine доступен. Сборка выполняется внутри контейнера на базе Ubuntu 22.04 + OpenJDK 8 (требуется для Android 17 / LineageOS 24). Телефон не меняется скриптами сборки.
 
-## Блокеры прямо сейчас
-1. Нет 64-битной Linux-среды. WSL enumeration вернул `E_ACCESSDENIED`; Linux engine Docker не запущен.
-2. Прямой `git` / `repo` к GitHub не проходит: локальный прокси `127.0.0.1` недоступен.
-3. Нет USB-кабеля — диагностика только через ADB (чтение), без Fastboot/Recovery.
+## Среда хоста (Windows)
+- 32 ГБ ОЗУ → сборка с `-j8` или меньше, рекомендуется swap/ZRAM
+- ~590 ГБ свободного места на D: → достаточно для LineageOS (рекомендуется ~400 ГБ)
+- Git, git-lfs, python3, adb, fastboot найдены
 
-## Что можно сделать на Windows сейчас
-- Проверить и зафиксировать manifest, хеши и журнал синхронизации, когда сеть появится.
-- Подготовить конфигурацию оверлея UI, код Viri, матрицу совместимости Sony.
-- Подготовить `build-lineage.sh` для будущего запуска на Linux.
-- Хранить рабочее дерево LineageOS в Linux-файловой системе на SSD, а не рядом с `adb.exe`.
+## Быстрый старт
 
-## Этап `check` (когда Linux будет доступен)
-```bash
-./build-lineage.sh check
+```powershell
+# 1. Перейти в рабочую директорию проекта
+cd D:\Android\platform-tools\virstak-os
+
+# 2. Проверить окружение (этап check)
+.\docker\run-build.ps1 check
+
+# 3. Синхронизировать исходники LineageOS 24.0 (этап sync)
+#    Требуется доступ к GitHub (прокси должен быть пропущен)
+.\docker\run-build.ps1 sync
+
+# 4. Подготовить proprietary blobs (этап prepare)
+#    Задайте путь к проверенному установочному ZIP LineageOS 24.0 для pdx215
+$env:VIRSTAK_SOURCE_ZIP="D:\Android\Sony-XQ-BC72\lineage-24.0-20261201-nightly-pdx215-signed.zip"
+.\docker\run-build.ps1 prepare
+
+# 5. Собрать образ (этап build)
+.\docker\run-build.ps1 build
 ```
-Проверяет: `git`, `git-lfs`, `repo`, `python3`, свободное место, ОЗУ.
 
-## Этап `sync`
-```bash
-VIRSTAK_LINEAGE_TREE=/ssd/android/lineage ./build-lineage.sh sync
-```
-Инициализирует `lineage-24.0` и выполняет `repo sync`. Зафиксировать manifest revision и хеши.
+## Переменные окружения
 
-## Этап `prepare`
-```bash
-VIRSTAK_LINEAGE_TREE=/ssd/android/lineage \
-  VIRSTAK_SOURCE_ZIP=/ssd/lineage-24.0-...-pdx215-signed.zip \
-  ./build-lineage.sh prepare
-```
-Требуется проверенный установочный ZIP LineageOS 24.0 для `pdx215` (хеш сверяется с опубликованным LineageOS).
+| Переменная | Значение по умолчанию | Назначение |
+| --- | --- | --- |
+| `VIRSTAK_LINEAGE_TREE` | `D:\Android\LineageOS\pdx215\lineage` | Путь к рабочему дереву LineageOS (монтируется в контейнер) |
+| `VIRSTAK_SOURCE_ZIP` | — | Путь к установочному ZIP LineageOS 24.0 (требуется для `prepare`) |
+| `VIRSTAK_BUILD_JOBS` | `8` | Число параллельных задач сборки |
 
-## Этап `build`
-```bash
-VIRSTAK_LINEAGE_TREE=/ssd/android/lineage ./build-lineage.sh build
-```
-Собирает чистую LineageOS 24.0. Результат: установочный ZIP + `boot.img` + логи + SHA-256.
+## Этапы сборки
 
-Только после чистой сборки добавляются изменения VIRSTAK OS (Launcher, темы, SystemUI, Viri, Sony).
+1. **check** — проверка ресурсов, бинарников, версии Java внутри контейнера.
+2. **sync** — `repo init` + `repo sync` для `lineage-24.0`. Зафиксировать manifest revision и хеши.
+3. **prepare** — `breakfast pdx215`, извлечение proprietary blobs из установочного ZIP через `extract-files.py`. Требуется `VIRSTAK_SOURCE_ZIP` с проверенным хешем.
+4. **build** — `brunch pdx215`. Результат: установочный ZIP + `boot.img` + логи + SHA-256.
+
+Только после успешной чистой сборки добавляются изменения VIRSTAK OS (Launcher, темы/SystemUI, Viri, Sony).
+
+## Блокировки безопасности
+
+- Загрузчик уже разблокирован. Не выполнять factory reset, software repair, не переключать слот, не отключать Verified Boot без отдельного явного подтверждения владельца.
+- Не удалять резервные копии в `D:\Android\backup\stock-android11`.
+- Сборка образа не означает разрешения на установку на телефон.
